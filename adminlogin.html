@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Login</title>
+<form action="adminlogin.php" method="POST"></form>
+<style>
+
+body{
+font-family: Arial;
+background:#f4f4f4;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+padding:30px;
+width:350px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+text-align:center;
+}
+
+h2{
+color:tomato;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:10px;
+background:tomato;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+a{
+color:tomato;
+cursor:pointer;
+text-decoration:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="loginBox">
+
+<h2>Admin Login</h2>
+
+<input type="text" placeholder="Admin Username">
+
+<input type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p>Don't have account? <a onclick="showRegister()">Register</a></p>
+
+</div>
+
+
+<div class="container" id="registerBox" style="display:none;">
+
+<h2>Admin Registration</h2>
+
+<input type="text" placeholder="Admin Name">
+
+<input type="email" placeholder="Email">
+
+<input type="password" placeholder="Password">
+
+<input type="password" placeholder="Confirm Password">
+
+<button onclick="register()">Register</button>
+
+<p>Already have account? <a onclick="showLogin()">Login</a></p>
+
+</div>
+
+<script>
+
+function login(){
+alert("Admin Logged In Successfully");
+}
+
+function register(){
+alert("Admin Registered Successfully");
+}
+
+function showRegister(){
+document.getElementById("loginBox").style.display="none";
+document.getElementById("registerBox").style.display="block";
+}
+
+function showLogin(){
+document.getElementById("loginBox").style.display="block";
+document.getElementById("registerBox").style.display="none";
+}
+
+</script>
+
+</body>
+</html>

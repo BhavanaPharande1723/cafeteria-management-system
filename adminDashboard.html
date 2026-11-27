@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<form action="adminDashboard.php" method="POST"></form>
+<style>
+
+
+body{
+font-family: Arial;
+margin-left:600px;
+margin-right:600px;
+margin-top: 100px;
+margin-bottom: 100px;
+}
+
+
+
+
+.header{
+background:tomato;
+color:white;
+padding:15px;
+text-align:center;
+font-size: 50px;
+}
+
+
+
+.sidebar{
+font-size: 50px;
+width:200px;
+height:100vh;
+background:#333;
+color:white;
+position:fixed;
+padding-top:20px;
+}
+
+.sidebar a{
+display:block;
+color:white;
+padding:12px;
+text-decoration:none;
+}
+
+.sidebar a:hover{
+background:#575757;
+}
+
+
+
+.main{
+margin-left:220px;
+padding:20px;
+}
+
+
+
+.card{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:8px;
+font-size: 50px;
+}
+input{
+    font-size: 50px;  
+}
+button{
+    font-size: 50px;
+}
+
+
+
+table{
+width:100%;
+border-collapse:collapse;
+font-size: 50px;
+}
+
+table, th, td{
+border:1px solid #ddd;
+}
+
+th, td{
+padding:10px;
+text-align:center;
+}
+
+button{
+padding:6px 12px;
+border:none;
+background:tomato;
+color:white;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>Cafeteria Admin Dashboard</h1>
+</div>
+<!--
+<div class="sidebar">
+
+<a href="#">Dashboard</a>
+<a href="#">Manage Menu</a>
+<a href="#">Orders</a>
+<a href="#">Reports</a>
+<a href="#">Logout</a>
+
+</div>
+-->
+<div class="main">
+
+
+
+<div class="card">
+<h2>Dashboard</h2>
+<p>Total Orders: <span id="totalOrders">0</span></p>
+<p>Total Menu Items: <span id="totalItems">0</span></p>
+</div>
+
+
+
+<div class="card">
+
+<h2>Add Menu Item</h2>
+
+<label>Food Name</label><br>
+<input type="text" id="foodName"><br><br>
+
+<label>Price</label><br>
+<input type="number" id="foodPrice"><br><br>
+
+<button onclick="addFood()">Add Food</button>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Menu List</h2>
+
+<table id="menuTable">
+
+<tr>
+<th>Food Name</th>
+<th>Price</th>
+<th>Action</th>
+</tr>
+
+<tr>
+<td>Poha</td>
+<td>20</td>
+<td><button onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>Idli</td>
+<td>30</td>
+<td><button onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+</table>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Orders</h2>
+
+<table id="ordersTable">
+
+<tr>
+<th>Order ID</th>
+<th>Food Item</th>
+<th>Status</th>
+</tr>
+
+<tr>
+<td>101</td>
+<td>Poha</td>
+<td>Preparing</td>
+</tr>
+
+<tr>
+<td>102</td>
+<td>Tea</td>
+<td>Ready</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2>Order Management</h2>
+
+<table id="orderTable">
+
+<tr>
+<th>Order ID</th>
+<th>Student Name</th>
+<th>Food Item</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+<tr>
+<td>101</td>
+<td>Rahul</td>
+<td>Poha</td>
+<td id="status1">Preparing</td>
+<td>
+<button onclick="changeStatus('status1')">Change Status</button>
+</td>
+</tr>
+
+<tr>
+<td>102</td>
+<td>Priya</td>
+<td>Veg Thali</td>
+<td id="status2">Preparing</td>
+<td>
+<button onclick="changeStatus('status2')">Change Status</button>
+</td>
+</tr>
+
+<tr>
+<td>103</td>
+<td>Amit</td>
+<td>Idli</td>
+<td id="status3">Preparing</td>
+<td>
+<button onclick="changeStatus('status3')">Change Status</button>
+</td>
+</tr>
+
+</table>
+
+</div>
+
+<script>
+
+function updateDashboard(){
+
+let menuTable=document.getElementById("menuTable");
+let ordersTable=document.getElementById("ordersTable");
+
+let totalItems=menuTable.rows.length-1;
+let totalOrders=ordersTable.rows.length-1;
+
+document.getElementById("totalItems").innerText=totalItems;
+document.getElementById("totalOrders").innerText=totalOrders;
+
+}
+
+function addFood(){
+
+let name=document.getElementById("foodName").value;
+let price=document.getElementById("foodPrice").value;
+
+if(name=="" || price==""){
+alert("Enter food name and price");
+return;
+}
+
+let table=document.getElementById("menuTable");
+
+let row=table.insertRow();
+
+let cell1=row.insertCell(0);
+let cell2=row.insertCell(1);
+let cell3=row.insertCell(2);
+
+cell1.innerHTML=name;
+cell2.innerHTML=price;
+cell3.innerHTML='<button onclick="deleteRow(this)">Delete</button>';
+
+document.getElementById("foodName").value="";
+document.getElementById("foodPrice").value="";
+
+updateDashboard();
+
+}
+
+function deleteRow(btn){
+
+let row=btn.parentNode.parentNode;
+row.remove();
+
+updateDashboard();
+
+}
+
+window.onload=updateDashboard;
+
+
+function changeStatus(id){
+
+let status=document.getElementById(id);
+
+if(status.innerText=="Preparing"){
+status.innerText="Ready";
+}
+else if(status.innerText=="Ready"){
+status.innerText="Completed";
+}
+else{
+status.innerText="Preparing";
+}
+
+}
+</script>
+
+</body>
+</html>
+

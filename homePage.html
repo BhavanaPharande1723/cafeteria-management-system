@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<title>Cafeteria Food Portal</title>
+
+<style>
+
+body{
+font-family: Arial;
+margin-left:600px;
+margin-right:600px;
+margin-top:100px;
+margin-bottom:100px;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:white;
+font-size:100px;
+}
+
+.logo{
+color:tomato;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+font-size:50px;
+}
+
+nav ul a{
+text-decoration:none;
+color:black;
+}
+
+nav button{
+padding:8px 15px;
+font-size:50px;
+background:white;
+}
+
+.hero{
+background:orange;
+color:white;
+padding:80px;
+border-radius:15px;
+margin:30px;
+font-size:50px;
+}
+
+.hero h1{
+font-size:100px;
+}
+
+.hero button{
+padding:12px 20px;
+border:none;
+border-radius:20px;
+margin-top:20px;
+font-size:90px;
+}
+
+.hero img{
+width:100%;
+height:1200px;
+border-radius:10px;
+}
+
+.menu{
+text-align:center;
+font-size:80px;
+}
+
+.food-container{
+display:flex;
+justify-content:center;
+gap:30px;
+margin-top:20px;
+font-size:50px;
+flex-wrap:wrap;
+}
+
+.food{
+border:1px solid grey;
+padding:20px;
+border-radius:10px;
+width:700px;
+height:1000px;
+}
+
+.food img{
+width:100%;
+height:600px;
+object-fit:cover;
+border-radius:5px;
+margin-bottom:10px;
+}
+
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+justify-content:center;
+align-items:center;
+}
+
+.popup-content{
+background:white;
+padding:30px;
+border-radius:10px;
+width:1500px;
+height:1500px;
+text-align:center;
+font-size:50px;
+}
+
+.popup-content input{
+width:100%;
+padding:10px;
+margin:10px 0;
+font-size:50px;
+}
+
+.popup-content button{
+font-size:50px;
+background:tomato;
+color:white;
+border:none;
+padding:10px;
+}
+
+.close{
+float:right;
+font-size:50px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<h2 class="logo">MessFood</h2>
+
+<a href="#" onclick="checkOrder()">Check Current Order</a>
+
+<button onclick="openSignIn()">Sign In</button>
+
+</nav>
+
+<section class="hero">
+
+<h1>Order Your Favourite Mess Food</h1>
+
+<p>Check today's cafeteria menu and order your food easily.</p>
+
+<button onclick="openMenu()">View Menu</button>
+
+<br><br>
+
+<img src="dish.jpeg">
+
+</section>
+
+<section class="menu">
+
+<h2>Today's Special Menu</h2>
+
+<div class="food-container">
+
+<div class="food">
+<img src="veg thali.jpeg">
+<h3>Veg Thali</h3>
+<p>₹80</p>
+</div>
+
+<div class="food">
+<img src="Pizza.jpeg">
+<h3>Pizza</h3>
+<p>₹80</p>
+</div>
+
+<div class="food">
+<img src="dosa.jpeg">
+<h3>Dosa</h3>
+<p>₹60</p>
+</div>
+
+<div class="food">
+<img src="Veg Biryani.jpeg">
+<h3>Veg Biryani</h3>
+<p>₹80</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- SIGN IN -->
+
+<div id="signInPopup" class="popup">
+<form method="POST" action="homePage.php"></form>
+<div class="popup-content">
+
+<span class="close" onclick="closeSignIn()">&times;</span>
+
+<h2>Sign In</h2>
+
+<input type="email" id="loginEmail" placeholder="Enter Email">
+
+<input type="password" id="loginPassword" placeholder="Enter Password">
+
+<button onclick="loginUser()">Login</button>
+
+<p>Create new account? <a href="#" onclick="openSignUp()">Click here</a></p>
+
+</div>
+
+</div>
+
+<!-- SIGN UP -->
+
+<div id="signUpPopup" class="popup">
+
+<div class="popup-content">
+
+<span class="close" onclick="closeSignUp()">&times;</span>
+
+<h2>Sign Up</h2>
+
+<input type="text" id="signupName" placeholder="Enter Name">
+
+<input type="email" id="signupEmail" placeholder="Enter Email">
+
+<input type="password" id="signupPassword" placeholder="Enter Password">
+
+<input type="password" id="signupConfirm" placeholder="Confirm Password">
+
+<button onclick="registerUser()">Submit</button>
+
+<p>Already have account? <a href="#" onclick="openSignIn()">Sign In</a></p>
+
+</div>
+
+</div>
+
+<script>
+
+function openSignIn(){
+document.getElementById("signInPopup").style.display="flex";
+}
+
+function closeSignIn(){
+document.getElementById("signInPopup").style.display="none";
+}
+
+function openSignUp(){
+document.getElementById("signUpPopup").style.display="flex";
+}
+
+function closeSignUp(){
+document.getElementById("signUpPopup").style.display="none";
+}
+
+/* SIGNUP */
+
+function registerUser(){
+
+let name=document.getElementById("signupName").value;
+let email=document.getElementById("signupEmail").value;
+let password=document.getElementById("signupPassword").value;
+let confirm=document.getElementById("signupConfirm").value;
+
+if(name==""||email==""||password==""||confirm==""){
+alert("Please fill all fields");
+return;
+}
+
+if(password!=confirm){
+alert("Password does not match");
+return;
+}
+
+localStorage.setItem("userEmail",email);
+localStorage.setItem("userPassword",password);
+
+alert("Signup Successful");
+
+closeSignUp();
+openSignIn();
+
+}
+
+/* LOGIN */
+
+function loginUser(){
+
+let email=document.getElementById("loginEmail").value;
+let password=document.getElementById("loginPassword").value;
+
+let savedEmail=localStorage.getItem("userEmail");
+let savedPassword=localStorage.getItem("userPassword");
+
+if(email===savedEmail && password===savedPassword){
+
+localStorage.setItem("loginStatus","true");
+
+alert("Login Successful");
+
+closeSignIn();
+
+}
+else{
+alert("Invalid Email or Password");
+}
+
+}
+
+/* MENU OPEN */
+
+function openMenu(){
+    let status=localStorage.getItem("loginStatus");
+
+    if(status==="true"){
+        window.location.href="studentDashboard.html";
+    }
+    else{
+        alert("Please Login First");
+        openSignIn();
+    }
+}
+
+/* CHECK ORDER */
+
+function checkOrder(){
+
+let status=localStorage.getItem("loginStatus");
+
+if(status==="true"){
+window.location.href="orderStatusPage.html";
+}
+else{
+alert("Please Login First");
+openSignIn();
+}
+
+}
+
+</script>
+
+</body>
+</html>

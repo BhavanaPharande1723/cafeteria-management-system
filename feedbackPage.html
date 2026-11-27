@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cafeteria Feedback</title>
+<form action="feedbackPage.php" method="POST"></form>
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff7e5f,#feb47b);
+}
+
+
+.container{
+width:400px;
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:15px;
+text-align:center;
+color:white;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+h2{
+margin-bottom:20px;
+}
+
+
+
+input, textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:6px;
+outline:none;
+}
+
+textarea{
+height:90px;
+resize:none;
+}
+
+
+.rating{
+font-size:28px;
+margin:10px 0;
+}
+
+.star{
+cursor:pointer;
+color:#ddd;
+transition:0.3s;
+}
+
+.star:hover,
+.star.active{
+color:gold;
+transform:scale(1.2);
+}
+
+/* Button */
+
+button{
+width:100%;
+padding:12px;
+background:tomato;
+border:none;
+color:white;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+margin-top:10px;
+transition:0.3s;
+}
+
+button:hover{
+background:#ff3d3d;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2> Cafeteria Feedback</h2>
+
+<label>Item Name:</label>
+<input type="text" id="food" placeholder="Food Item">
+
+<!-- Star Rating -->
+
+<div class="rating">
+<span class="star" onclick="setRating(1)">★</span>
+<span class="star" onclick="setRating(2)">★</span>
+<span class="star" onclick="setRating(3)">★</span>
+<span class="star" onclick="setRating(4)">★</span>
+<span class="star" onclick="setRating(5)">★</span>
+</div>
+
+<p>Rating: <span id="rating">0</span>/5</p>
+
+<textarea id="message" placeholder="Write your feedback..."></textarea>
+
+<button onclick="submitFeedback()">Submit Feedback</button>
+
+</div>
+
+<script>
+
+let ratingValue=0
+
+function setRating(value){
+
+ratingValue=value
+document.getElementById("rating").innerText=value
+
+let stars=document.querySelectorAll(".star")
+
+stars.forEach((star,index)=>{
+star.classList.toggle("active",index<value)
+})
+
+}
+
+function submitFeedback(){
+
+let name=document.getElementById("name").value
+let food=document.getElementById("food").value
+let message=document.getElementById("message").value
+
+if(name=="" || food=="" || message==""){
+alert("Please fill all fields")
+return
+}
+
+alert("Thank you for your feedback !")
+
+document.getElementById("name").value=""
+document.getElementById("food").value=""
+document.getElementById("message").value=""
+document.getElementById("rating").innerText="0"
+
+let stars=document.querySelectorAll(".star")
+stars.forEach(star=>star.classList.remove("active"))
+
+}
+
+</script>
+
+</body>
+</html>

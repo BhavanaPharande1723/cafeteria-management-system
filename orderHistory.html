@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Order History</title>
+<form action="orderHistory.php" method="POST"></form>
+<style>
+
+body{
+font-family:Arial;
+background:#f5f5f5;
+margin:0;
+}
+
+
+
+.header{
+background:tomato;
+color:white;
+padding:20px;
+text-align:center;
+font-size:40px;
+}
+
+
+
+.container{
+width:80%;
+margin:auto;
+margin-top:40px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+th,td{
+padding:15px;
+text-align:center;
+border-bottom:1px solid #ddd;
+}
+
+th{
+background:tomato;
+color:white;
+}
+
+
+
+.preparing{
+color:orange;
+font-weight:bold;
+}
+
+.ready{
+color:green;
+font-weight:bold;
+}
+
+.completed{
+color:blue;
+font-weight:bold;
+}
+
+
+
+.feedbackBtn{
+background:green;
+color:white;
+border:none;
+padding:8px 15px;
+cursor:pointer;
+border-radius:5px;
+}
+
+.feedbackBtn:hover{
+background:darkgreen;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+Order History
+</div>
+
+<div class="container">
+
+<table>
+
+<tr>
+<th>Order ID</th>
+<th>Food Item</th>
+<th>Quantity</th>
+<th>Total Price</th>
+<th>Status</th>
+<th>Feedback</th>
+</tr>
+
+<tr>
+<td>101</td>
+<td>Poha</td>
+<td>2</td>
+<td>₹40</td>
+<td class="completed">Completed</td>
+<td><button class="feedbackBtn">Give Feedback</button></td>
+</tr>
+
+<tr>
+<td>102</td>
+<td>Idli</td>
+<td>1</td>
+<td>₹30</td>
+<td class="ready">Ready</td>
+<td>-</td>
+</tr>
+
+<tr>
+<td>103</td>
+<td>Veg Thali</td>
+<td>1</td>
+<td>₹70</td>
+<td class="preparing">Preparing</td>
+<td>-</td>
+</tr>
+
+</table>
+
+</div>
+
+</body>
+</html>

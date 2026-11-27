@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="UTF-8">
+<title>Cafeteria Food Portal</title>
+<style>
+body{
+font-family: Arial;
+margin-left:600px;
+margin-right:600px;
+margin-top: 100px;
+margin-bottom: 100px;
+}
+
+
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:white;
+font-size: 100px;
+}
+
+.logo{
+color:tomato;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+font-size: 50px;
+}
+
+nav ul a{
+text-decoration:none;
+color:black;
+}
+
+nav button{
+padding:8px 15px;
+font-size: 50px;
+background-color: white;
+}
+
+
+
+
+.hero{
+background:orange;
+color:white;
+padding:80px;
+border-radius:15px;
+margin:30px;
+font-size: 50px;
+}
+
+.hero h1{
+font-size:100px;
+}
+
+.hero button{
+padding:12px 20px;
+border:none;
+border-radius:20px;
+margin-top:20px;
+font-size: 90px;
+}
+.hero img {
+     width: 100%;           
+    height: 1200px;  
+    border-radius: 10px;
+
+}
+
+
+.menu{
+text-align:center;
+font-size: 80px;
+}
+
+.food-container{
+display:flex;
+justify-content:center;
+gap:30px;
+margin-top:20px;
+font-size: 50px;
+flex-wrap: wrap;
+}
+
+.food{
+border:1px solid grey;
+padding:20px;
+border-radius:10px;
+width:700px;
+height: 1000px;
+
+}
+
+.food button{
+background:tomato;
+color:white;
+border:none;
+width:100%;
+padding:8px 15px;
+margin-top:10px;
+font-size: 50px;
+}
+.food img {
+    width: 100%;           
+    height: 600px;          
+    object-fit: cover;      
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+justify-content:center;
+align-items:center;
+}
+
+.popup-content{
+background:white;
+padding:30px;
+border-radius:10px;
+width:1500px;
+height: 1500px;
+text-align:center;
+font-size: 50px;
+}
+
+.popup-content input{
+width:100%;
+padding:10px;
+margin:10px 0;
+font-size: 50px;
+}
+
+.create{
+background:tomato;
+color:white;
+border:none;
+padding:10px;
+width:20%;
+font-size: 50px;
+}
+
+.close{
+float:right;
+font-size:50px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+
+<nav>
+    <h2 class="logo">MessFood</h2>
+    
+      <a href="#" onclick="checkOrder()">Check Current Order</a>
+
+    <button onclick="openSignIn()">Sign in</button>
+</nav>
+
+
+<section class="hero">
+
+<div class="hero-text">
+<h1>Order Your Favourite Mess Food</h1>
+
+<p>
+Check today's cafeteria menu and order your food easily from the portal.
+</p>
+
+<button onclick="openMenu()">View Menu</button></div>
+<br>
+<img src="dish.jpeg" alt="Food Dish">
+
+</section>
+
+
+
+
+<section class="menu">
+
+<h2>Today's Special Menu</h2>
+
+<div class="food-container">
+
+        <div class="food">
+            <img src="veg thali.jpeg" alt="Veg Thali">
+            <h3>Veg Thali</h3>
+            <p>₹80</p>
+            
+        </div>
+
+        <div class="food">
+            <img src="Pizza.JPEG" alt="Pizza">
+            <h3>Pizza</h3>
+            <p>₹80</p>
+        </div>
+
+        <div class="food">
+            <img src="dosa.jpeg" alt="Dosa">
+            <h3>Dosa</h3>
+            <p>₹60</p>
+        </div>
+        
+        <div class="food">
+            <img src="Veg Biryani.jpeg" alt="Veg Biryani">
+            <h3>Veg Biryani</h3>
+            <p>₹80</p>
+        </div>
+</div>
+
+</section>
+
+<form action="homePage.php" method="POST"></form>
+<div id="signInPopup" class="popup">
+
+<div class="popup-content">
+
+<span class="close" onclick="closeSignIn()">&times;</span>
+
+<h2>Sign in</h2>
+<br>
+<label>Email :</label>
+<input type="email" placeholder="Enter email">
+<br>
+<label>Password :</label>
+<input type="password" placeholder="Enter Password">
+<br></br>
+<button type="button" class="create" onclick="loginUser()">Login</button>
+<p>Create new account? <a href="#" onclick="openSignUp()">Click here</a></p>
+
+</div>
+</div>
+
+
+<div id="signUpPopup" class="popup">
+
+<div class="popup-content">
+
+<span class="close" onclick="closeSignUp()">&times;</span>
+
+<h2>Sign UP</h2>
+<br>
+<input type="text" id="signupName" placeholder="Enter Name">
+<input type="email" id="signupEmail" placeholder="Enter Email">
+<input type="password" id="signupPassword" placeholder="Enter Password">
+<input type="password" id="signupConfirm" placeholder="Confirm Password">
+
+<button type="button" onclick="registerUser()">Submit</button>
+<p>Already have account? <a href="#" onclick="openSignIn()">Sign In</a></p>
+
+
+</div>
+
+
+</div>
+
+<script>
+
+let isLoggedIn = false;
+
+function showMenu(){
+alert("Scroll to menu section");
+}
+
+function orderFood(food){
+alert(food + " ordered successfully!");
+}
+
+function openSignIn(){
+document.getElementById("signInPopup").style.display="flex";
+}
+
+function closeSignIn(){
+document.getElementById("signInPopup").style.display="none";
+}
+
+
+function openSignUp(){
+document.getElementById("signUpPopup").style.display="flex";
+}
+
+function closeSignUp(){
+document.getElementById("signUpPopup").style.display="none";
+}
+
+
+function loginUser(){
+
+let email = document.querySelector("#signInPopup input[type='email']").value;
+let password = document.querySelector("#signInPopup input[type='password']").value;
+
+if(email === registeredEmail && password === registeredPassword){
+
+isLoggedIn = true;
+
+alert("Login Successful");
+
+closeSignIn();
+
+}
+else{
+alert("Invalid Email or Password. Please Signup First.");
+}
+
+}
+
+
+
+function openMenu(){
+
+if(isLoggedIn){
+window.location.href="studentDashboard.html";
+}
+else{
+alert("Please Sign In First");
+openSignIn();
+}
+
+}
+
+
+
+function checkOrder(){
+
+if(isLoggedIn){
+window.location.href="orderStatusPage.html";
+}
+else{
+alert("Please Sign In First");
+openSignIn();
+}
+
+}
+function registerUser(){
+
+let name = document.getElementById("signupName").value;
+let email = document.getElementById("signupEmail").value;
+let password = document.getElementById("signupPassword").value;
+let confirm = document.getElementById("signupConfirm").value;
+
+if(name=="" || email=="" || password=="" || confirm==""){
+alert("Please fill all fields");
+return;
+}
+
+if(password!=confirm){
+alert("Password does not match");
+return;
+}
+
+
+
+registeredEmail = email;
+registeredPassword = password;
+
+alert("Signup Successful");
+
+document.getElementById("signUpPopup").style.display="none";
+document.getElementById("signInPopup").style.display="flex";
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Dashboard</title>
+<form action="studentDashboard.php" method="POST"></form>
+<style>
+
+body{
+margin-left:600px;
+margin-right:600px;
+margin-top: 100px;
+margin-bottom: 100px;    
+font-family: Arial;
+background:#f3f3f3;
+font-size: 50px;
+}
+
+
+
+.header{
+background:linear-gradient(45deg, tomato, orange);
+color:white;
+padding:20px;
+text-align:center;
+font-size:80px;
+}
+
+
+
+.sidebar{
+width:220px;
+height:100vh;
+background:#1e1e1e;
+position:fixed;
+padding-top:20px;
+}
+
+.sidebar a{
+display:block;
+color:white;
+padding:15px;
+text-decoration:none;
+font-size:18px;
+transition:0.3s;
+}
+
+.sidebar a:hover{
+background:tomato;
+padding-left:25px;
+}
+
+
+
+.main{
+margin-left:240px;
+margin-right: 240px;
+padding:25px;
+}
+
+
+
+.welcome{
+font-size:50pxpx;
+margin-bottom:20px;
+}
+
+
+.cards{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+margin-bottom:30px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 5px 10px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card h3{
+color:tomato;
+}
+
+
+.menu{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+.food-container{
+display:flex;
+justify-content:center;
+gap:30px;
+margin-top:20px;
+font-size: 50px;
+flex-wrap: wrap;
+}
+
+.food{
+border:1px solid grey;
+padding:20px;
+border-radius:10px;
+width:700px;
+height: 1000px;
+
+}
+
+.food button{
+background:tomato;
+color:white;
+border:none;
+width:100%;
+padding:8px 15px;
+margin-top:10px;
+font-size: 50px;
+}
+.food img {
+    width: 100%;           
+    height: 600px;          
+    object-fit: cover;      
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.food:hover{
+box-shadow:0 5px 10px rgba(0,0,0,0.2);
+}
+
+.food h4{
+margin:10px 0;
+}
+
+
+
+
+
+.status{
+margin-left:260px;
+margin-right:260px;
+margin-top:30px;
+background:white;
+padding:50px;
+border-radius:10px;
+box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+Cafeteria Student Dashboard
+</div>
+<br>
+<!--
+<div class="sidebar">
+<a href="#">Dashboard</a>
+<a href="#">View Menu</a>
+<a href="#">Place Order</a>
+<a href="#">Order Status</a>
+<a href="#">Feedback</a>
+<a href="#">Logout</a>
+</div>
+-->
+<div class="main">
+
+<div class="welcome">
+Hello Student 👋 Welcome to the Cafeteria Portal
+</div>
+
+
+<!--
+<div class="cards">
+
+<div class="card">
+<h3>Today's Orders</h3>
+<p>2 Orders</p>
+</div>
+
+<div class="card">
+<h3>Available Food</h3>
+<p>10 Items</p>
+</div>
+
+<div class="card">
+<h3>Queue Status</h3>
+<p>3 Orders Ahead</p>
+</div>
+
+</div>
+-->
+
+
+<div class="menu">
+
+<h2>Today's Special Menu</h2>
+
+<div class="food-container">
+
+        <div class="food">
+            <img src="veg thali.jpeg" alt="Veg Thali">
+            <h3>Veg Thali</h3>
+            <p>₹80</p>
+            <button onclick="orderFood('Veg Thali',80)">Order</button>
+        </div>
+
+        <div class="food">
+            <img src="Pizza.JPEG" alt="Pizza">
+            <h3>Pizza</h3>
+            <p>₹80</p>
+            <button onclick="orderFood('Pizza',80)">Order</button>
+        </div>
+
+        <div class="food">
+            <img src="dosa.jpeg" alt="Dosa">
+            <h3>Dosa</h3>
+            <p>₹60</p>
+            <button onclick="orderFood('Dosa',60)">Order</button>
+        </div>
+        
+        <div class="food">
+            <img src="Veg Biryani.jpeg" alt="Veg Biryani">
+            <h3>Veg Biryani</h3>
+            <p>₹80</p>
+            <button onclick="orderFood('Veg Biryani',80)">Order</button>
+        </div>
+
+
+</div>
+
+</div>
+
+
+
+<div class="menu">
+
+<h2> Menu Card</h2>
+
+<div class="food-container">
+
+<div class="food">
+            <img src="tea.jpeg" alt="Tea">
+            <h3>Tea</h3>
+            <p>₹10</p>
+            <button onclick="orderFood('Tea',10)">Order</button>
+        </div>
+
+
+        <div class="food">
+            <img src="coffee.jpeg" alt="Coffee">
+            <h3>Coffee</h3>
+            <p>₹15</p>
+            <button onclick="orderFood('Coffee',15)">Order</button>
+        </div>
+        <div class="food">
+            <img src="cold coffee.jpeg" alt="Cold Coffee">
+            <h3>Cold Coffee</h3>
+            <p>₹20</p>
+            <button onclick="orderFood('Cold Coffee',20)">Order</button>
+        </div>
+        <div class="food">
+            <img src="juice.jpeg" alt="Juice">
+            <h3>Juice</h3>
+            <p>₹25</p>
+            <button onclick="orderFood('Juice',25)">Order</button>
+        </div>
+          <div class="food">
+            <img src="poha.jpeg" alt="Poha">
+            <h3>Poha</h3>
+            <p>₹25</p>
+            <button onclick="orderFood('Poha',25)">Order</button>
+        </div>
+        <br>
+        <div class="food">
+            <img src="idli.jpeg" alt="Idli">
+            <h3>Idli</h3>
+            <p>₹40</p>
+            <button onclick="orderFood('Idli',40)">Order</button>
+        </div>
+        <div class="food">
+            <img src="dosa.jpeg" alt="Dosa">
+            <h3>Dosa</h3>
+            <p>₹60</p>
+            <button onclick="orderFood('Dosa',60)">Order</button>
+        </div>
+        <div class="food">
+            <img src="veg thali.jpeg" alt="Veg Thali">
+            <h3>Veg Thali</h3>
+            <p>₹80</p>
+            <button onclick="orderFood('Veg Thali',80)">Order</button>
+        </div>
+        <div class="food">
+            <img src="Pizza.JPEG" alt="Pizza">
+            <h3>Pizza</h3>
+            <p>₹80</p>
+            <button onclick="orderFood('Pizza',80)">Order</button>
+        </div>
+        <br>
+        <div class="food">
+            <img src="Burger.jpeg" alt="Burger">
+            <h3>Burger</h3>
+            <p>₹90</p>
+            <button onclick="orderFood('Burger',90)">Order</button>
+        </div>
+        <div class="food">
+            <img src="Sandwich.jpeg" alt="Sandwich">
+            <h3>Sandwich</h3>
+            <p>₹20</p>
+            <button onclick="orderFood('Sandwich',20)">Order</button>
+        </div>
+    
+        <div class="food">
+            <img src="French Fries.jpeg" alt="French Fries">
+            <h3>French Fries</h3>
+            <p>₹50</p>
+            <button onclick="orderFood('French Fries',50)">Order</button>
+        </div>
+        <br>
+        <div class="food">
+            <img src="Veg Biryani.jpeg" alt="Veg Biryani">
+            <h3>Veg Biryani</h3>
+            <p>₹80</p>
+            <button onclick="orderFood('Veg Biryani',80)">Order</button>
+        </div>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Order Status
+
+<div class="status">
+
+<h2>Recent Order</h2>
+
+<p><b>Order ID:</b> 105</p>
+<p><b>Food:</b> Veg Thali</p>
+<p><b>Status:</b> Preparing 🍳</p>
+
+</div>
+ -->
+</div>
+
+<script>
+
+function orderFood(name, price){
+
+let items = JSON.parse(localStorage.getItem("selectedItems")) || [];
+
+items.push({name:name, price:price});
+
+localStorage.setItem("selectedItems", JSON.stringify(items));
+
+window.location.href="orderpage.html";
+
+}
+function addToCart(name, price){
+
+let items = JSON.parse(localStorage.getItem("selectedItems")) || [];
+
+items.push({
+name: name,
+price: price
+});
+
+localStorage.setItem("selectedItems", JSON.stringify(items));
+
+alert(name + " added to cart");
+
+}
+
+</script>
+
+</body>
+</html>

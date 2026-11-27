@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cafeteria Payment</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#eef2f7;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.payment-box{
+background:white;
+width:420px;
+padding:30px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+h2{
+margin-bottom:20px;
+}
+
+.amount{
+font-size:20px;
+margin-bottom:20px;
+}
+
+.method{
+margin:10px 0;
+padding:12px;
+background:#f5f5f5;
+border-radius:6px;
+cursor:pointer;
+}
+
+.method:hover{
+background:#e6e6e6;
+}
+
+.method img{
+width:40px;
+vertical-align:middle;
+margin-right:10px;
+}
+
+.pay-btn{
+margin-top:20px;
+width:100%;
+padding:12px;
+background:#28a745;
+border:none;
+color:white;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.pay-btn:hover{
+background:#218838;
+}
+
+.qr{
+display:none;
+margin-top:20px;
+}
+
+.qr img{
+width:200px;
+}
+
+.success{
+display:none;
+margin-top:20px;
+color:green;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="payment-box">
+
+<h2>Cafeteria Payment</h2>
+
+<div class="amount">
+Total Amount : <b id="price">₹120</b>
+</div>
+
+<div class="method">
+<input type="radio" name="pay" value="gpay"> 
+<img src="gpay.png"> Google Pay
+</div>
+
+<div class="method">
+<input type="radio" name="pay" value="phonepe"> 
+<img src="phonepe.png"> PhonePe
+</div>
+
+<div class="method">
+<input type="radio" name="pay" value="paytm"> 
+<img src="paytm.png"> Paytm
+</div>
+
+<button class="pay-btn" onclick="payment()">Pay Now</button>
+
+<div class="qr" id="qrbox">
+
+<h3>Scan QR to Pay</h3>
+
+<img src="QR.jpeg">
+
+<br><br>
+
+<button class="pay-btn" onclick="success()">Confirm Payment</button>
+
+</div>
+
+<div class="success" id="successmsg">
+✅ Payment Successful! Order Placed.
+</div>
+
+</div>
+
+<script>
+
+function payment(){
+
+let pay = document.querySelector('input[name="pay"]:checked');
+
+if(pay==null)
+{
+alert("Please select payment method");
+return;
+}
+
+document.getElementById("qrbox").style.display="block";
+
+}
+
+function success(){
+
+document.getElementById("successmsg").style.display="block";
+document.getElementById("qrbox").style.display="none";
+document.getElementById("price").innerHTML="₹0";
+
+}
+
+</script>
+
+</body>
+</html>

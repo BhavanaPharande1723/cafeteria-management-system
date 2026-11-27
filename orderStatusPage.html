@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Order Status</title>
+<form action="orderStatusPage.php" method="POST"></form>
+<style>
+
+body{
+font-family:Arial;
+margin-left:600px;
+margin-right:600px;
+margin-top: 100px;
+margin-bottom: 100px;
+background:#f4f4f4;
+font-size: 50px;
+}
+
+
+
+.header{
+background:tomato;
+color:white;
+text-align:center;
+padding:15px;
+font-size:80px;
+height: 100px;
+}
+
+
+
+.container{
+width:2000px;
+height: 1000px;
+margin:40px auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 5px 10px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+
+
+.status{
+margin-top:20px;
+padding:20px;
+background:#fafafa;
+border-radius:8px;
+border:1px solid #ddd;
+}
+
+.queue{
+margin-top:20px;
+font-size:50px;
+color:tomato;
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+background:tomato;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:5px;
+font-size: 50px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+Order Status & Queue
+</div>
+
+<div class="container">
+
+<h2>Your Order</h2>
+
+<div class="status">
+
+<p><b>Order ID:</b> 105</p>
+<p><b>Food Item:</b> Veg Thali</p>
+<p><b>Status:</b> <span id="status">Preparing</span></p>
+
+</div>
+
+<div class="queue">
+
+<p>Queue Position: <span id="queue">3</span></p>
+
+</div>
+
+<button onclick="updateStatus()">Refresh Status</button>
+
+</div>
+
+<script>
+
+function updateStatus(){
+
+let statusList=["Preparing","Cooking","Ready"]
+let queuePos=document.getElementById("queue")
+
+let current=parseInt(queuePos.innerText)
+
+if(current>0){
+queuePos.innerText=current-1
+}
+
+if(current==1){
+document.getElementById("status").innerText="Ready"
+}
+
+}
+
+</script>
+
+</body>
+</html>
